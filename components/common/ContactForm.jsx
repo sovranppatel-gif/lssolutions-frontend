@@ -10,8 +10,8 @@ import {
   Loader2,
   Mail,
   Phone,
-  Send,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppButton";
 import { COMPANY } from "@/data/company";
 import {
   BUDGET_OPTIONS,
@@ -333,7 +333,7 @@ export function ContactForm({ defaultService = "" }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-navy text-champagne text-xs font-semibold uppercase tracking-[0.12em] px-4 py-2.5 rounded-sm hover:bg-navy-light transition-colors"
                 >
-                  <Send className="w-3.5 h-3.5 text-gold" />
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Send Brief via WhatsApp</span>
                 </a>
                 <a
