@@ -8,6 +8,7 @@ import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { PortfolioSection } from "@/components/home/PortfolioSection";
 import { ClientsSection } from "@/components/home/ClientsSection";
 import { WorkProcess } from "@/components/home/WorkProcess";
+import { TeamSection } from "@/components/home/TeamSection";
 import { ImpactSection } from "@/components/home/ImpactSection";
 import { BrandPromise } from "@/components/home/BrandPromise";
 import { FinalCTA } from "@/components/home/FinalCTA";
@@ -30,6 +31,7 @@ export default function HomePage() {
       <PortfolioSection />
       <ClientsSection />
       <WorkProcess />
+      <TeamSection />
       <ImpactSection />
       <BrandPromise />
       <FinalCTA />
