@@ -96,7 +96,7 @@ export function TeamSection() {
   return (
     <section
       id="our-team"
-      className="bg-white py-20 sm:py-28 border-t border-navy/10"
+      className="scroll-mt-24 bg-white py-20 sm:py-28 border-t border-navy/10"
     >
       <PageContainer>
         <Reveal>
@@ -179,22 +179,24 @@ export function TeamSection() {
         {coFounder && (
           <Reveal delay={0.08} className="mb-14 sm:mb-16">
             <article className="group bg-offwhite border border-navy/15 rounded-sm overflow-hidden transition-all duration-300 hover:border-gold/75 hover:shadow-[0_24px_48px_-26px_rgba(11,23,48,0.2)]">
-              <div className="grid grid-cols-1 md:grid-cols-12 items-center">
-                <div className="md:col-span-4 lg:col-span-3 p-6 sm:p-7">
-                  <ProfilePortrait
-                    member={coFounder}
-                    sizes="(max-width: 768px) 100vw, 25vw"
-                  />
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
+                <div className="lg:col-span-4 p-6 sm:p-8">
+                  <div className="max-w-xs mx-auto lg:max-w-none">
+                    <ProfilePortrait
+                      member={coFounder}
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
+                  </div>
                 </div>
 
-                <div className="md:col-span-8 lg:col-span-9 p-6 sm:p-8 lg:p-10">
+                <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10">
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
                       {coFounder.department}
                     </span>
                     <LinkedInLink
                       url={coFounder.linkedIn}
-                      label={coFounder.designation}
+                      label={coFounder.name}
                     />
                   </div>
 
@@ -204,9 +206,20 @@ export function TeamSection() {
                   <h3 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-navy tracking-tight">
                     {coFounder.name}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-                    {coFounder.shortBio}
-                  </p>
+                  {coFounder.roleTitle && (
+                    <p className="mt-2 text-xs sm:text-sm font-semibold text-gold tracking-wide">
+                      {coFounder.roleTitle}
+                    </p>
+                  )}
+
+                  <div className="mt-4 space-y-3 text-sm text-ink/85 leading-relaxed max-w-3xl">
+                    <p className="font-medium text-navy">{coFounder.shortBio}</p>
+                    {coFounder.bioDetails?.map((paragraph, index) => (
+                      <p key={index} className="text-muted">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               </div>
             </article>
@@ -247,6 +260,11 @@ export function TeamSection() {
                         <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-navy/70">
                           {member.designation}
                         </p>
+                        {member.roleTitle && (
+                          <p className="mt-1.5 text-xs font-semibold text-gold leading-snug">
+                            {member.roleTitle}
+                          </p>
+                        )}
                         <p className="mt-3 text-sm text-muted leading-relaxed">
                           {member.shortBio}
                         </p>
@@ -305,6 +323,11 @@ export function TeamSection() {
                         <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-navy/75">
                           {member.designation}
                         </p>
+                        {member.roleTitle && (
+                          <p className="mt-1.5 text-[11px] font-semibold text-gold leading-snug">
+                            {member.roleTitle}
+                          </p>
+                        )}
                         <p className="mt-3 text-xs sm:text-sm text-muted leading-relaxed">
                           {member.shortBio}
                         </p>

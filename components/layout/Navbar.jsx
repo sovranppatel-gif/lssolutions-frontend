@@ -46,19 +46,20 @@ export function Navbar() {
           </Link>
 
           {/* Center: Desktop Navigation */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5 xl:gap-7">
             {NAV_LINKS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+              const isActive = item.href.includes("#")
+                ? false
+                : item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative py-1.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200",
+                    "relative py-1.5 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-200",
                     isActive
                       ? "text-champagne"
                       : "text-white/85 hover:text-white"

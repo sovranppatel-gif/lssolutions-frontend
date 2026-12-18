@@ -4,6 +4,7 @@ export const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "Our Work", href: "/portfolio" },
   { label: "Clients", href: "/clients" },
+  { label: "Our Team", href: "/#our-team" },
   { label: "Contact", href: "/contact" },
 ];
 

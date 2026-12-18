@@ -9,14 +9,14 @@ export const TEAM_PLACEHOLDER_IMAGE = "/images/team-placeholder.svg";
 export const TEAM_MEMBERS = [
   {
     id: "director-founder",
-    name: "Profile To Be Updated",
+    name: "Satyam Sharma",
     designation: "Director & Founder",
     department: "Leadership",
     leadershipIntro:
-      "Guiding LS Solutions' strategic vision, client partnerships, and integrated execution standards across media, branding, and public campaigns.",
+      "At LS Solutions, we combine strategic discipline, creative clarity, and accountable execution so every brand and campaign builds lasting influence.",
     shortBio:
-      "Leads overall agency direction, high-level campaign architecture, and institutional partnerships from Raipur across India.",
-    image: "",
+      "Founder & Director of LS Solutions, leading 360° media strategy, brand communication, digital growth, outdoor visibility, and political campaign execution from Raipur, Chhattisgarh across India.",
+    image: "/images/team/satyam-sharma.jpg",
     linkedIn: "",
     displayOrder: 1,
     featured: true,
@@ -24,13 +24,22 @@ export const TEAM_MEMBERS = [
   },
   {
     id: "co-founder",
-    name: "Profile To Be Updated",
+    name: "Abhishek Tyagi",
     designation: "Co-Founder",
+    roleTitle:
+      "Political Analyst | Political Strategist | Public Affairs & Communication Professional",
     department: "Leadership",
     leadershipIntro: "",
     shortBio:
-      "Co-leads strategic growth, client advisory, and cross-functional alignment across commercial branding and multi-channel media mandates.",
-    image: "",
+      "He is a Political Analyst and Strategic Communications Professional with over 8 years of experience across political consulting, election campaign management, public relations and digital media strategy.",
+    bioDetails: [
+      "With extensive experience in political and public affairs, he has worked closely with prominent political candidates and leadership teams, contributing to strategic campaign planning, political communication, public outreach, media management, and election operations. His expertise includes developing research-driven social media campaigns, coordinating grassroots volunteers, managing public issues, and strengthening the public image and outreach of political leaders.",
+      "Abhishek has also served in the Office of the Deputy Chief Minister of Odisha, where he has been involved in coordinating political and public outreach activities, managing constituency-related matters, facilitating engagements with party workers and public representatives, and assisting in administrative coordination and event management.",
+      "His professional journey includes leadership and management roles across corporate organisations, political consulting firms, and social organisations. As the Managing Director of Scholars Mediatech Pvt. Ltd., he is also engaged in strategic communication, digital and outdoor advertising, public relations, and political consulting.",
+      "Beyond his professional engagements, Abhishek served as Vice President of Sarvaayudh Foundation, contributing to social initiatives in healthcare and education.",
+      "Combining political understanding, analytical thinking, communication expertise, and organisational leadership, Abhishek brings a strategic and result-oriented approach to political consulting, public affairs, and campaign management.",
+    ],
+    image: "/images/team/abhishek-tyagi.jpg",
     linkedIn: "",
     displayOrder: 2,
     featured: true,
@@ -54,11 +63,12 @@ export const TEAM_MEMBERS = [
     id: "chief-technology-officer",
     name: "Profile To Be Updated",
     designation: "Chief Technology Officer (CTO)",
+    roleTitle: "BCA, MCA, C-DAC | Full-Stack Engineering & AI Technologies • 7 Years Experience",
     department: "Management",
     leadershipIntro: "",
     shortBio:
-      "Directs digital platforms, analytics architecture, war-room reporting systems, and scalable web technology initiatives.",
-    image: "",
+      "Technology leader with 7 years of hands-on experience in full-stack software development and AI technologies, holding BCA, MCA, and C-DAC credentials. Directs scalable web platforms, AI-enabled automation, campaign analytics architecture, and war-room reporting systems at LS Solutions.",
+    image: "/images/team/cto-profile.jpg",
     linkedIn: "",
     displayOrder: 4,
     featured: false,
@@ -136,13 +146,14 @@ export const TEAM_MEMBERS = [
   },
   {
     id: "web-developer",
-    name: "Profile To Be Updated",
+    name: "Er. Shivam Dixit",
     designation: "Web Developer",
+    roleTitle: "5 Years Experience • Ex-Globussoft",
     department: "Core Team",
     leadershipIntro: "",
     shortBio:
-      "Builds fast, responsive web experiences, landing pages, and digital campaign portals engineered for reliability.",
-    image: "",
+      "Web Developer with 5 years of industry experience at Globussoft, specializing in building fast, responsive websites, campaign landing pages, and scalable digital portals engineered for performance and reliability.",
+    image: "/images/team/shivam-dixit.jpg",
     linkedIn: "",
     displayOrder: 10,
     featured: false,
