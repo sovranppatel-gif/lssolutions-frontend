@@ -5,7 +5,7 @@ export const CLIENTS = [
     shortCode: "NLIU",
     sector: "Higher Education & Legal Institution",
     location: "Bhopal, Madhya Pradesh",
-    logoPath: null,
+    logoPath: "/images/clients/nliu-bhopal.png",
   },
   {
     id: "samrajyam-prayagraj",
@@ -13,7 +13,7 @@ export const CLIENTS = [
     shortCode: "SP",
     sector: "Real Estate & Hospitality",
     location: "Prayagraj, Uttar Pradesh",
-    logoPath: null,
+    logoPath: "/images/clients/samrajyam-prayagraj.png",
   },
   {
     id: "munmuns-beauty-salon",
@@ -21,7 +21,7 @@ export const CLIENTS = [
     shortCode: "MB",
     sector: "Beauty, Wellness & Personal Care",
     location: "Regional Retail",
-    logoPath: null,
+    logoPath: "/images/clients/munmuns-beauty-salon.png",
   },
   {
     id: "nimay-camps-adventures",
@@ -29,7 +29,7 @@ export const CLIENTS = [
     shortCode: "NC",
     sector: "Travel, Hospitality & Eco-Tourism",
     location: "Outdoor & Adventure",
-    logoPath: null,
+    logoPath: "/images/clients/nimay-camps-adventures.png",
   },
   {
     id: "bharagavas-venture",
@@ -37,7 +37,7 @@ export const CLIENTS = [
     shortCode: "BV",
     sector: "Commercial Enterprise",
     location: "India",
-    logoPath: null,
+    logoPath: "/images/clients/bharagavas-venture.png",
   },
   {
     id: "rm-enterprises",
@@ -45,7 +45,7 @@ export const CLIENTS = [
     shortCode: "RM",
     sector: "Business & Industrial Services",
     location: "India",
-    logoPath: null,
+    logoPath: "/images/clients/rm-enterprises.png",
   },
   {
     id: "mk-solar-energy",
@@ -53,7 +53,7 @@ export const CLIENTS = [
     shortCode: "MK",
     sector: "Renewable Energy & Clean Tech",
     location: "India",
-    logoPath: null,
+    logoPath: "/images/clients/mk-solar-energy.png",
   },
   {
     id: "didevendo",
@@ -61,7 +61,7 @@ export const CLIENTS = [
     shortCode: "DV",
     sector: "Consumer & Commercial Brand",
     location: "India",
-    logoPath: null,
+    logoPath: "/images/clients/didevendo.png",
   },
   {
     id: "surana-sports",
@@ -69,7 +69,7 @@ export const CLIENTS = [
     shortCode: "SS",
     sector: "Sports Retail & Apparel",
     location: "India",
-    logoPath: null,
+    logoPath: "/images/clients/surana-sports.png",
   },
   {
     id: "shri-krishna-sarv-seva-samiti",
@@ -77,6 +77,6 @@ export const CLIENTS = [
     shortCode: "SK",
     sector: "Social Welfare & Community Trust",
     location: "Chhattisgarh",
-    logoPath: null,
+    logoPath: "/images/clients/shri-krishna-sarv-seva-samiti.png",
   },
 ];
