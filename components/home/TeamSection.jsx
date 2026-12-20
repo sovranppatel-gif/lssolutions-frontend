@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Linkedin } from "lucide-react";
+import { Linkedin, MapPin } from "lucide-react";
 import { TEAM_MEMBERS, TEAM_PLACEHOLDER_IMAGE } from "@/data/team";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -81,13 +81,70 @@ function LinkedInLink({ url, label, dark = false }) {
   );
 }
 
+function ExecutiveProfileCard({ member }) {
+  return (
+    <article className="group h-full bg-offwhite/60 border border-navy/10 rounded-sm p-6 sm:p-7 flex flex-col sm:flex-row gap-6 items-start transition-all duration-300 hover:bg-white hover:border-gold/75 hover:shadow-[0_20px_42px_-24px_rgba(11,23,48,0.18)]">
+      <div className="w-full sm:w-40 shrink-0">
+        <ProfilePortrait
+          member={member}
+          sizes="(max-width: 640px) 100vw, 160px"
+        />
+      </div>
+
+      <div className="flex-1 flex flex-col justify-between h-full">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+              {member.department}
+            </span>
+            {member.location && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted">
+                <MapPin className="w-3 h-3 text-gold shrink-0" aria-hidden="true" />
+                <span>{member.location}</span>
+              </span>
+            )}
+          </div>
+          <h4 className="mt-1.5 text-xl font-semibold text-navy tracking-tight">
+            {member.name}
+          </h4>
+          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-navy/70">
+            {member.designation}
+          </p>
+          {member.roleTitle && (
+            <p className="mt-1.5 text-xs font-semibold text-gold leading-snug">
+              {member.roleTitle}
+            </p>
+          )}
+          <div className="mt-3 space-y-2.5 text-sm text-muted leading-relaxed">
+            <p>{member.shortBio}</p>
+            {member.bioDetails?.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        {member.linkedIn && (
+          <div className="mt-5 pt-4 border-t border-navy/10">
+            <LinkedInLink
+              url={member.linkedIn}
+              label={member.name || member.designation}
+            />
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export function TeamSection() {
   const activeMembers = [...TEAM_MEMBERS]
     .filter((member) => member.active)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const founder = activeMembers.find((m) => m.id === "director-founder");
-  const coFounder = activeMembers.find((m) => m.id === "co-founder");
+  const coFounders = activeMembers.filter(
+    (m) => m.id !== "director-founder" && m.department === "Leadership"
+  );
   const management = activeMembers.filter(
     (m) => m.department === "Management"
   );
@@ -175,55 +232,26 @@ export function TeamSection() {
           </Reveal>
         )}
 
-        {/* 2. Co-Founder — Second Prominent Leadership Profile */}
-        {coFounder && (
-          <Reveal delay={0.08} className="mb-14 sm:mb-16">
-            <article className="group bg-offwhite border border-navy/15 rounded-sm overflow-hidden transition-all duration-300 hover:border-gold/75 hover:shadow-[0_24px_48px_-26px_rgba(11,23,48,0.2)]">
-              <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
-                <div className="lg:col-span-4 p-6 sm:p-8">
-                  <div className="max-w-xs mx-auto lg:max-w-none">
-                    <ProfilePortrait
-                      member={coFounder}
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                    />
-                  </div>
-                </div>
-
-                <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10">
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
-                      {coFounder.department}
-                    </span>
-                    <LinkedInLink
-                      url={coFounder.linkedIn}
-                      label={coFounder.name}
-                    />
-                  </div>
-
-                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-navy/70">
-                    {coFounder.designation}
-                  </p>
-                  <h3 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-navy tracking-tight">
-                    {coFounder.name}
-                  </h3>
-                  {coFounder.roleTitle && (
-                    <p className="mt-2 text-xs sm:text-sm font-semibold text-gold tracking-wide">
-                      {coFounder.roleTitle}
-                    </p>
-                  )}
-
-                  <div className="mt-4 space-y-3 text-sm text-ink/85 leading-relaxed max-w-3xl">
-                    <p className="font-medium text-navy">{coFounder.shortBio}</p>
-                    {coFounder.bioDetails?.map((paragraph, index) => (
-                      <p key={index} className="text-muted">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                </div>
+        {/* 2. Co-Founders — Leadership Grid matching Executive Management */}
+        {coFounders.length > 0 && (
+          <div className="mb-14 sm:mb-16">
+            <Reveal>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="h-px w-6 bg-gold" aria-hidden="true" />
+                <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-navy">
+                  Co-Founders
+                </h3>
               </div>
-            </article>
-          </Reveal>
+            </Reveal>
+
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+              {coFounders.map((member) => (
+                <StaggerItem key={member.id} className="h-full">
+                  <ExecutiveProfileCard member={member} />
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
         )}
 
         {/* 3. Management — COO & CTO */}
@@ -241,45 +269,7 @@ export function TeamSection() {
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
               {management.map((member) => (
                 <StaggerItem key={member.id} className="h-full">
-                  <article className="group h-full bg-offwhite/60 border border-navy/10 rounded-sm p-6 sm:p-7 flex flex-col sm:flex-row gap-6 items-start transition-all duration-300 hover:bg-white hover:border-gold/75 hover:shadow-[0_20px_42px_-24px_rgba(11,23,48,0.18)]">
-                    <div className="w-full sm:w-40 shrink-0">
-                      <ProfilePortrait
-                        member={member}
-                        sizes="(max-width: 640px) 100vw, 160px"
-                      />
-                    </div>
-
-                    <div className="flex-1 flex flex-col justify-between h-full">
-                      <div>
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
-                          {member.department}
-                        </span>
-                        <h4 className="mt-1.5 text-xl font-semibold text-navy tracking-tight">
-                          {member.name}
-                        </h4>
-                        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-navy/70">
-                          {member.designation}
-                        </p>
-                        {member.roleTitle && (
-                          <p className="mt-1.5 text-xs font-semibold text-gold leading-snug">
-                            {member.roleTitle}
-                          </p>
-                        )}
-                        <p className="mt-3 text-sm text-muted leading-relaxed">
-                          {member.shortBio}
-                        </p>
-                      </div>
-
-                      {member.linkedIn && (
-                        <div className="mt-5 pt-4 border-t border-navy/10">
-                          <LinkedInLink
-                            url={member.linkedIn}
-                            label={member.designation}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </article>
+                  <ExecutiveProfileCard member={member} />
                 </StaggerItem>
               ))}
             </StaggerContainer>
