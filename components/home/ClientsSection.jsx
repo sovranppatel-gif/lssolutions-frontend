@@ -7,7 +7,7 @@ import { Reveal, StaggerContainer, StaggerItem } from "@/components/common/Motio
 
 export function ClientsSection() {
   return (
-    <section className="bg-white py-20 sm:py-28 border-y border-navy/10">
+    <section id="clients" className="bg-white py-20 sm:py-28 border-y border-navy/10">
       <PageContainer>
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">

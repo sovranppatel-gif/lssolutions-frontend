@@ -4,19 +4,36 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import { Menu, Phone } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { NAV_LINKS } from "@/data/navigation";
-import { useScroll } from "@/hooks/useScroll";
+import { useActiveHomeSection, useScroll } from "@/hooks/useScroll";
 import { cn, formatPhoneHref } from "@/lib/utils";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { Button } from "@/components/common/Button";
 
+function isNavItemActive(itemHref, pathname, activeHomeHref) {
+  if (pathname === "/") {
+    return activeHomeHref === itemHref;
+  }
+  if (itemHref.includes("#")) {
+    return false;
+  }
+  if (itemHref === "/") {
+    return pathname === "/";
+  }
+  return pathname.startsWith(itemHref);
+}
+
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const scrolled = useScroll(36);
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const activeHomeHref = useActiveHomeSection(isHome);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <>
@@ -46,13 +63,16 @@ export function Navbar() {
           </Link>
 
           {/* Center: Desktop Navigation */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5 xl:gap-7">
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-5 xl:gap-7"
+          >
             {NAV_LINKS.map((item) => {
-              const isActive = item.href.includes("#")
-                ? false
-                : item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+              const isActive = isNavItemActive(
+                item.href,
+                pathname,
+                activeHomeHref
+              );
 
               return (
                 <Link
@@ -67,7 +87,15 @@ export function Navbar() {
                 >
                   {item.label}
                   {isActive && (
-                    <span
+                    <motion.span
+                      layoutId={
+                        shouldReduceMotion ? undefined : "navbar-active-bar"
+                      }
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
                       className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-gold"
                       aria-hidden="true"
                     />
@@ -118,6 +146,7 @@ export function Navbar() {
         isOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}
         pathname={pathname}
+        activeHomeHref={activeHomeHref}
       />
     </>
   );

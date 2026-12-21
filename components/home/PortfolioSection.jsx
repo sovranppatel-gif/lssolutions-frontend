@@ -6,7 +6,7 @@ import { Reveal } from "@/components/common/MotionPrimitives";
 
 export function PortfolioSection() {
   return (
-    <section className="bg-offwhite py-20 sm:py-28">
+    <section id="our-work" className="bg-offwhite py-20 sm:py-28">
       <PageContainer>
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">

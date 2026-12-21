@@ -21,7 +21,10 @@ export function HeroSection() {
         };
 
   return (
-    <section className="relative min-h-[94vh] sm:min-h-screen flex items-center bg-navy text-white overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24">
+    <section
+      id="home"
+      className="relative min-h-[94vh] sm:min-h-screen flex items-center bg-navy text-white overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24"
+    >
       {/* Background Agency Photography */}
       <div className="absolute inset-0">
         <motion.div

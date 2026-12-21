@@ -42,7 +42,7 @@ export function WhatsAppButton({
         rel="noopener noreferrer"
         aria-label="Chat with LS Solutions on WhatsApp"
         className={cn(
-          "fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 bg-navy text-champagne border border-gold/50 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-sm shadow-[0_12px_30px_-8px_rgba(11,23,48,0.65)] hover:bg-navy-light hover:border-gold transition-all duration-300 group",
+          "fixed bottom-20 sm:bottom-24 right-5 sm:right-6 z-30 inline-flex items-center gap-2.5 bg-navy text-champagne border border-gold/50 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-sm shadow-[0_12px_30px_-8px_rgba(11,23,48,0.65)] hover:bg-navy-light hover:border-gold transition-all duration-300 group",
           className
         )}
       >

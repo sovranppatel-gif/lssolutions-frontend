@@ -6,12 +6,13 @@ import { Button } from "@/components/common/Button";
 import { Reveal } from "@/components/common/MotionPrimitives";
 
 export function FinalCTA({
+  id = "contact-cta",
   eyebrow = "Begin Your Next Campaign",
   title = "Let's Create Something Impactful Together.",
   description = "Have a brand, advertising or campaign project in mind? Let's discuss your goals and create the right strategy.",
 }) {
   return (
-    <section className="bg-offwhite py-20 sm:py-28">
+    <section id={id} className="bg-offwhite py-20 sm:py-28">
       <PageContainer>
         <Reveal>
           <div className="relative bg-navy text-white rounded-sm border border-gold/30 p-8 sm:p-14 lg:p-16 overflow-hidden shadow-[0_32px_70px_-30px_rgba(11,23,48,0.45)]">

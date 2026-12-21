@@ -9,7 +9,7 @@ import { COMPANY } from "@/data/company";
 import { NAV_LINKS } from "@/data/navigation";
 import { cn, formatPhoneHref } from "@/lib/utils";
 
-export function MobileMenu({ isOpen, onClose, pathname }) {
+export function MobileMenu({ isOpen, onClose, pathname, activeHomeHref = "/" }) {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -85,7 +85,11 @@ export function MobileMenu({ isOpen, onClose, pathname }) {
                 <ul className="space-y-1">
                   {NAV_LINKS.map((item) => {
                     const isActive =
-                      item.href === "/"
+                      pathname === "/"
+                        ? activeHomeHref === item.href
+                        : item.href.includes("#")
+                        ? false
+                        : item.href === "/"
                         ? pathname === "/"
                         : pathname.startsWith(item.href);
 
